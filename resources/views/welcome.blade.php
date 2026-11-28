@@ -30,9 +30,9 @@
                 @foreach($products as $p)
                     <label class="border border-black p-3 flex gap-2 items-center cursor-pointer bg-gray-50 hover:bg-gray-100">
                         <input type="checkbox" class="prod" name="product[]" value="{{ $p->id }}"
-                               data-price="{{ $p->harga }}"
+                               data-price="{{ (int) round($p->price) }}"
                                {{ in_array($p->id, $selectedProducts ?? []) ? 'checked' : '' }}>
-                        <span>{{ $p->nama }} <br><b>Rp {{ number_format($p->harga, 0, ',', '.') }}</b></span>
+                        <span>{{ $p->name }} <br><b>Rp {{ number_format($p->price, 0, ',', '.') }}</b></span>
                     </label>
                 @endforeach
             </div>
@@ -89,7 +89,7 @@
                         <td class="border border-black p-2">{{ $r->id }}</td>
                         <td class="border border-black p-2">
                             @foreach($r->items as $it)
-                                {{ $it->product->nama ?? 'Produk' }} (Rp {{ number_format($it->harga, 0, ',', '.') }})<br>
+                                {{ $it->product->name ?? 'Produk' }} (Rp {{ number_format($it->harga, 0, ',', '.') }})<br>
                             @endforeach
                         </td>
                         <td class="border border-black p-2">Rp {{ number_format($r->subtotal, 0, ',', '.') }}</td>

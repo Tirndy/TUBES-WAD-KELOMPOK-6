@@ -8,6 +8,15 @@ use Illuminate\Database\Eloquent\Model;
 class Product extends Model
 {
     use HasFactory;
+
     protected $table = 'products';
-    protected $fillable = ['nama', 'harga'];
+
+    protected $fillable = [
+        'category_id', 'brand_id', 'name', 'slug', 'sku', 'description',
+        'price', 'weight', 'length', 'width', 'height', 'status',
+    ];
+
+    protected $casts = [
+        'price' => 'decimal:2',
+    ];
 }

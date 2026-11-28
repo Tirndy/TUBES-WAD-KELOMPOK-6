@@ -14,7 +14,7 @@ class CheckoutController extends Controller
 {
     public function index(Request $request)
     {
-        $products = Product::orderBy('id')->get();
+        $products = Product::where('status', 'active')->orderBy('id')->get();
         $vouchers = Voucher::where('aktif', 1)->orderBy('id')->get();
         $orders = Order::with(['voucher', 'items.product'])->orderBy('id', 'desc')->get();
 
@@ -106,10 +106,10 @@ class CheckoutController extends Controller
             throw new Exception('Pilih minimal satu produk.');
         }
 
-        $products = Product::whereIn('id', $productIds)->get();
+        $products = Product::where('status', 'active')->whereIn('id', $productIds)->get();
         $prices = [];
         foreach ($products as $p) {
-            $prices[$p->id] = (int)$p->harga;
+            $prices[$p->id] = (int) round($p->price); // products.price = decimal(15,2)
         }
 
         if (count($prices) !== count($productIds)) {
